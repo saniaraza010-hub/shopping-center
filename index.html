@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop fashion, electronics, shoes and accessories at Shopping Center.">
+  <title>Shopping Center | Online Store</title>
+  <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Shopping Center home">Shopping<span>Center</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="cart-toggle" id="cart-toggle" type="button">🛒 Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">EVERYDAY ESSENTIALS, BETTER PRICES</p>
+        <h1>Find your next<br><span>favorite thing.</span></h1>
+        <p>Discover quality products for your everyday lifestyle.</p>
+        <a class="primary-btn" href="#products">Shop Now <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+
+    <section class="categories section-wrap" aria-labelledby="category-heading">
+      <div class="section-heading"><p class="eyebrow">EXPLORE</p><h2 id="category-heading">Shop by category</h2></div>
+      <div class="category-list" id="category-list">
+        <button class="category-btn active" data-category="All">All Products</button>
+        <button class="category-btn" data-category="Fashion">Fashion</button>
+        <button class="category-btn" data-category="Electronics">Electronics</button>
+        <button class="category-btn" data-category="Shoes">Shoes</button>
+        <button class="category-btn" data-category="Accessories">Accessories</button>
+      </div>
+    </section>
+
+    <section class="products section-wrap" id="products">
+      <div class="section-heading products-heading"><div><p class="eyebrow">OUR COLLECTION</p><h2>Popular products</h2></div><span class="product-count" id="product-count">8 products</span></div>
+      <div class="search-row"><label class="search-box"><span>⌕</span><input type="search" id="search" placeholder="Search products or categories..." aria-label="Search products"></label><select id="sort" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="name">Name: A to Z</option></select></div>
+      <div class="product-grid" id="product-list" aria-live="polite"></div>
+    </section>
+
+    <section class="about section-wrap" id="about"><div class="about-panel"><p class="eyebrow">A LITTLE ABOUT US</p><h2>Good finds.<br><span>Good everyday value.</span></h2><p>Shopping Center brings together useful everyday products in one simple, friendly online shopping experience.</p><a href="#products" class="text-link">Explore our collection →</a></div></section>
+    <section class="contact section-wrap" id="contact"><div><p class="eyebrow">WE'RE HERE TO HELP</p><h2>Have a question?</h2><p>Get in touch with our shopping team.</p></div><a class="primary-btn" href="mailto:shoppingcenter@example.com">Contact Us</a></section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#home">Shopping<span>Center</span></a><p>© <span id="year"></span> Shopping Center. All rights reserved.</p></footer>
+
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header"><div><p class="eyebrow">YOUR BAG</p><h2>Shopping cart</h2></div><button class="icon-btn" id="close-cart" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer"><div class="subtotal"><span>Subtotal</span><strong id="cart-total">Rs. 0</strong></div><p class="cart-note">Delivery charges, if any, are calculated at checkout.</p><button class="primary-btn checkout-btn" id="checkout-open">Proceed to checkout →</button><button class="continue-btn" id="continue-shopping">Continue shopping</button></div>
+  </aside>
+
+  <dialog class="checkout-dialog" id="checkout-dialog">
+    <div class="dialog-header"><div><p class="eyebrow">ALMOST THERE</p><h2>Checkout</h2></div><button class="icon-btn" id="close-checkout" type="button" aria-label="Close checkout">✕</button></div>
+    <p class="checkout-total">Order total: <strong id="checkout-total">Rs. 0</strong></p>
+    <form id="checkout-form">
+      <label>Full name<input name="name" required autocomplete="name" placeholder="Your full name"></label>
+      <label>Email address<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Phone number<input name="phone" type="tel" required autocomplete="tel" placeholder="03xx-xxxxxxx"></label>
+      <label>Delivery address<textarea name="address" required rows="3" autocomplete="street-address" placeholder="House, street, area, city"></textarea></label>
+      <label>Payment method<select name="payment" required><option value="">Choose payment method</option><option>Cash on Delivery</option><option>Bank Transfer (arranged separately)</option></select></label>
+      <button class="primary-btn checkout-btn" type="submit">Place order</button>
+    </form>
+    <p class="form-note">Demo checkout: this form displays an order confirmation in your browser. It does not send payment or store orders on a server.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="jawa.js" defer></script>
+</body>
+</html>
