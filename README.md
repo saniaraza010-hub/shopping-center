@@ -1,0 +1,2 @@
+# shopping-center
+static websites
